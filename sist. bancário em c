@@ -1,0 +1,92 @@
+#include <stdio.h>
+#include <locale.h>
+#include <string.h>
+
+int main() {
+    setlocale(LC_ALL, "Portuguese");
+
+    float saldo = 1000.0;
+    float valor;
+    char senha[10] = "1234";
+    char entrada_senha[10];
+    int op;
+
+    printf("1 - Saque\n");
+    printf("2 - Depósito\n");
+    printf("3 - Financiamento\n");
+    printf("4 - Consultar saldo\n");
+    printf("5 - Alterar senha\n");
+    printf("Escolha uma opção: ");
+    scanf("%d", &op);
+
+    switch(op) {
+        case 1:
+            printf("Insira o valor que deseja sacar: ");
+            scanf("%f", &valor);
+            if (valor <= 0) {
+                printf("Valor inválido.\n");
+                break;
+            }
+            printf("Insira sua senha: ");
+            scanf("%s", entrada_senha);
+            if (strcmp(entrada_senha, senha) != 0) {
+                printf("Senha incorreta.\n");
+            } else if (valor > saldo) {
+                printf("Saldo insuficiente.\n");
+            } else {
+                saldo -= valor;
+                printf("Saque de R$%.2f realizado com sucesso.\n", valor);
+            }
+            break;
+
+        case 2:
+            printf("Insira o valor que deseja depositar: ");
+            scanf("%f", &valor);
+            if (valor <= 0) {
+                printf("Valor inválido.\n");
+            } else {
+                saldo += valor;
+                printf("Depósito de R$%.2f realizado com sucesso.\n", valor);
+            }
+            break;
+
+        case 3:
+            printf("Insira o valor do financiamento: ");
+            scanf("%f", &valor);
+            if (valor <= 0) {
+                printf("Valor inválido.\n");
+            } else {
+                saldo += valor;
+                printf("Financiamento de R$%.2f realizado com sucesso.\n", valor);
+            }
+            break;
+
+        case 4:
+            printf("Insira sua senha: ");
+            scanf("%s", entrada_senha);
+            if (strcmp(entrada_senha, senha) != 0) {
+                printf("Senha incorreta.\n");
+            } else {
+                printf("Seu saldo é: R$%.2f\n", saldo);
+            }
+            break;
+
+        case 5:
+            printf("Insira sua senha atual: ");
+            scanf("%s", entrada_senha);
+            if (strcmp(entrada_senha, senha) != 0) {
+                printf("Senha incorreta.\n");
+            } else {
+                printf("Insira sua nova senha: ");
+                scanf("%s", senha);
+                printf("Senha alterada com sucesso.\n");
+            }
+            break;
+
+        default:
+            printf("Opção inválida.\n");
+    }
+
+    printf("Fim da operação.\n");
+    return 0;
+}
